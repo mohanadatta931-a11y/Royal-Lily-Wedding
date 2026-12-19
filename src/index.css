@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Alex Brush", "Cormorant Garamond", cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-blush-paper: #fceef2;
+  --color-blush-glow: #fff9fb;
+  --color-blush-envelope: #f4c6d5;
+  --color-blush-pocket: #efb7c9;
+  --color-rosewood: #ba6d86;
+  --color-berry-ink: #9c385e;
+  --color-plum-ink: #4f2131;
+  --color-mauve-muted: #8b5c6d;
+  --color-gold-dust: #d7a86e;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-blush-paper);
+    color: var(--color-plum-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  [dir="rtl"] body,
+  [dir="rtl"] {
+    font-family: "Tajawal", sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  [dir="rtl"] .font-serif {
+    font-family: "Amiri", Georgia, serif !important;
+    letter-spacing: 0 !important;
+  }
+
+  [dir="rtl"] .font-script {
+    font-family: "Aref Ruqaa", "Amiri", serif !important;
+    letter-spacing: 0 !important;
+    line-height: 1.55 !important;
+  }
+
+  [dir="rtl"] * {
+    letter-spacing: 0 !important;
+  }
+}
+
+.paper-canvas {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 250, 252, 0.92) 0%, rgba(252, 238, 242, 0.95) 55%, #f7dce5 100%);
+}
+
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.envelope-crease-shadow {
+  filter: drop-shadow(0 6px 14px rgba(130, 56, 82, 0.14));
+}
+
+.stationery-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(139, 92, 109, 0.32);
+  padding: 10px 2px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--color-plum-ink);
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.stationery-input::placeholder {
+  color: rgba(139, 92, 109, 0.55);
+  font-style: italic;
+}
+
+.stationery-input:focus {
+  border-bottom-color: var(--color-berry-ink);
+}
+
+.pill-btn-rose {
+  background: linear-gradient(135deg, #c1768e 0%, #a95672 100%);
+  color: #fff9fb;
+  box-shadow: 0 8px 22px -6px rgba(156, 56, 94, 0.42);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.pill-btn-rose:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 10px 26px -6px rgba(156, 56, 94, 0.52);
+}
+
+.pill-btn-rose:active {
+  transform: scale(0.985);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 2.6s ease-in-out infinite;
+}
+
+@keyframes silkDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, 3vh, 0) scale(1.08);
+  }
+}
+
+@keyframes silkDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4vw, -3vh, 0) scale(1.06);
+  }
+}
+
+.silk-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.silk-orb-1 {
+  top: -12%;
+  left: -8%;
+  width: 55vw;
+  height: 55vw;
+  max-width: 680px;
+  max-height: 680px;
+  background: radial-gradient(circle, rgba(255, 250, 252, 0.72) 0%, rgba(244, 198, 213, 0.22) 50%, transparent 72%);
+  animation: silkDriftA 32s ease-in-out infinite;
+}
+
+.silk-orb-2 {
+  bottom: -14%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 740px;
+  max-height: 740px;
+  background: radial-gradient(circle, rgba(235, 180, 200, 0.28) 0%, rgba(215, 168, 110, 0.1) 45%, transparent 74%);
+  animation: silkDriftB 38s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .silk-orb-1,
+  .silk-orb-2,
+  .animate-float-slow {
+    animation: none;
+  }
+}
