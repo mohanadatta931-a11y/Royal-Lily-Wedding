@@ -65,25 +65,25 @@ export function EnvelopeGate({
             />
           </motion.div>
 
-          {/* Language Switcher */}
-          <div className="absolute top-4 end-4 z-50">
+          {/* Language Switcher — placed cleanly clear of notch & top-right roses */}
+          <div className="absolute top-12 end-4 z-50">
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onToggleLang();
               }}
-              className="rounded-full border border-[#9c385e]/25 bg-[#fff9fb]/88 px-4 py-1.5 text-xs font-medium tracking-wider text-[#6e3449] shadow-sm backdrop-blur-md transition hover:bg-[#fff9fb] cursor-pointer"
+              className="rounded-full border border-[#9c385e]/25 bg-[#fff9fb]/92 px-3.5 py-1 text-[11px] font-medium tracking-wider text-[#6e3449] shadow-sm backdrop-blur-md transition hover:bg-[#fff9fb] cursor-pointer"
             >
               {lang === 'en' ? 'العربية' : 'English'}
             </button>
           </div>
 
-          {/* 4 Corner Real Rose Sprays — z-40 so they show clearly on BOTH 390px mobile frame AND desktop */}
+          {/* 4 Corner Real Rose Sprays — generous size & inset so full bouquets shine inside rounded phone bezels */}
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.98 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed -top-2 -left-2 z-40 h-32 w-32 sm:h-64 sm:w-64 md:h-80 md:w-80"
+            className="pointer-events-none fixed top-0 left-0 z-40 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80"
           >
             <img
               src="./assets/images/rose-corner-real.png"
@@ -96,7 +96,7 @@ export function EnvelopeGate({
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.98 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed -top-2 -right-2 z-40 h-32 w-32 sm:h-64 sm:w-64 md:h-80 md:w-80"
+            className="pointer-events-none fixed top-0 right-0 z-40 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80"
           >
             <img
               src="./assets/images/rose-corner-real.png"
@@ -110,7 +110,7 @@ export function EnvelopeGate({
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.96 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed -bottom-2 -left-2 z-40 h-32 w-32 sm:h-56 sm:w-56 md:h-72 md:w-72"
+            className="pointer-events-none fixed bottom-0 left-0 z-40 h-44 w-44 sm:h-60 sm:w-60 md:h-72 md:w-72"
           >
             <img
               src="./assets/images/rose-corner-real.png"
@@ -124,7 +124,7 @@ export function EnvelopeGate({
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.96 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed -bottom-2 -right-2 z-40 h-32 w-32 sm:h-56 sm:w-56 md:h-72 md:w-72"
+            className="pointer-events-none fixed bottom-0 right-0 z-40 h-44 w-44 sm:h-60 sm:w-60 md:h-72 md:w-72"
           >
             <img
               src="./assets/images/rose-corner-real.png"
@@ -250,7 +250,7 @@ export function EnvelopeGate({
                 />
               </svg>
 
-              <div className="absolute inset-x-0 top-[20%] flex flex-col items-center justify-center px-6 text-center">
+              <div className="absolute inset-x-0 top-[24%] flex flex-col items-center justify-center px-6 text-center">
                 <p className="text-[9.5px] sm:text-[10.5px] font-medium tracking-[0.3em] text-[#8b5c6d] uppercase">
                   {guestName ? `${content.guestPrefix} ${guestName}` : content.ourWeddingDay}
                 </p>
