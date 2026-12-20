@@ -60,56 +60,61 @@ export function EnvelopeGate({
             </button>
           </div>
 
-          {/* Real Transparent Pink & White Rose Sprays Anchored Tightly in Outer Corners */}
-          <motion.img
-            src="./assets/images/rose-corner-real.png"
-            alt=""
-            aria-hidden="true"
-            animate={opening ? { opacity: 0, scale: 1.06 } : { opacity: 0.98, scale: [1, 1.02, 1] }}
-            transition={
-              opening ? { duration: 0.65 } : { duration: 10, repeat: Infinity, ease: 'easeInOut' }
-            }
-            className="pointer-events-none fixed top-0 left-0 z-20 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80 object-contain object-left-top"
-          />
-          <motion.img
-            src="./assets/images/rose-corner-real.png"
-            alt=""
-            aria-hidden="true"
-            animate={opening ? { opacity: 0, scale: 1.06 } : { opacity: 0.98, scale: [1, 1.02, 1] }}
-            transition={
-              opening
-                ? { duration: 0.65 }
-                : { duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }
-            }
-            className="pointer-events-none fixed top-0 right-0 z-20 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80 object-contain object-left-top"
-            style={{ transform: 'scaleX(-1)' }}
-          />
-          <motion.img
-            src="./assets/images/rose-corner-real.png"
-            alt=""
-            aria-hidden="true"
-            animate={opening ? { opacity: 0, scale: 1.06 } : { opacity: 0.95, scale: [1, 1.02, 1] }}
-            transition={
-              opening
-                ? { duration: 0.65 }
-                : { duration: 11.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }
-            }
-            className="pointer-events-none fixed bottom-0 left-0 z-20 h-40 w-40 sm:h-56 sm:w-56 md:h-72 md:w-72 object-contain object-left-top"
-            style={{ transform: 'scaleY(-1)' }}
-          />
-          <motion.img
-            src="./assets/images/rose-corner-real.png"
-            alt=""
-            aria-hidden="true"
-            animate={opening ? { opacity: 0, scale: 1.06 } : { opacity: 0.95, scale: [1, 1.02, 1] }}
-            transition={
-              opening
-                ? { duration: 0.65 }
-                : { duration: 10.5, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }
-            }
-            className="pointer-events-none fixed bottom-0 right-0 z-20 h-40 w-40 sm:h-56 sm:w-56 md:h-72 md:w-72 object-contain object-left-top"
-            style={{ transform: 'scale(-1, -1)' }}
-          />
+          {/* 4 Corner Real Rose Sprays — CSS flip lives on inner <img> so Framer Motion never overrides it */}
+          <motion.div
+            animate={opening ? { opacity: 0 } : { opacity: 0.98 }}
+            transition={{ duration: 0.6 }}
+            className="pointer-events-none fixed -top-2 -left-2 z-20 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80"
+          >
+            <img
+              src="./assets/images/rose-corner-real.png"
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-contain object-left-top"
+            />
+          </motion.div>
+
+          <motion.div
+            animate={opening ? { opacity: 0 } : { opacity: 0.98 }}
+            transition={{ duration: 0.6 }}
+            className="pointer-events-none fixed -top-2 -right-2 z-20 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80"
+          >
+            <img
+              src="./assets/images/rose-corner-real.png"
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-contain object-left-top"
+              style={{ transform: 'scaleX(-1)' }}
+            />
+          </motion.div>
+
+          <motion.div
+            animate={opening ? { opacity: 0 } : { opacity: 0.96 }}
+            transition={{ duration: 0.6 }}
+            className="pointer-events-none fixed -bottom-2 -left-2 z-20 h-40 w-40 sm:h-56 sm:w-56 md:h-72 md:w-72"
+          >
+            <img
+              src="./assets/images/rose-corner-real.png"
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-contain object-left-top"
+              style={{ transform: 'scaleY(-1)' }}
+            />
+          </motion.div>
+
+          <motion.div
+            animate={opening ? { opacity: 0 } : { opacity: 0.96 }}
+            transition={{ duration: 0.6 }}
+            className="pointer-events-none fixed -bottom-2 -right-2 z-20 h-40 w-40 sm:h-56 sm:w-56 md:h-72 md:w-72"
+          >
+            <img
+              src="./assets/images/rose-corner-real.png"
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-contain object-left-top"
+              style={{ transform: 'scale(-1, -1)' }}
+            />
+          </motion.div>
 
           {/* Full-Height Chic Satin Envelope */}
           <div
@@ -150,7 +155,7 @@ export function EnvelopeGate({
               </p>
             </motion.div>
 
-            {/* Bottom Pocket Folds (clean tight geometry — no white gap) */}
+            {/* Bottom Pocket Folds */}
             <motion.div
               animate={opening ? { y: '108%', opacity: 0 } : { y: '0%', opacity: 1 }}
               transition={{ duration: 0.9, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
@@ -181,7 +186,6 @@ export function EnvelopeGate({
                     />
                   </filter>
                 </defs>
-                {/* Solid satin backing so zero white peeks through */}
                 <rect x="0" y="0" width="600" height="800" fill="#f9dde7" />
                 <polygon points="0,260 300,440 0,800" fill="url(#leftPocketLux)" />
                 <polygon points="600,260 300,440 600,800" fill="url(#rightPocketLux)" />
@@ -245,7 +249,7 @@ export function EnvelopeGate({
               </div>
             </motion.div>
 
-            {/* REAL Blush-Pink Rose Blossom Seal */}
+            {/* Restored Original Sculpted Floral Wax Seal (No Hint Pill) */}
             <motion.div
               animate={
                 opening
@@ -257,19 +261,23 @@ export function EnvelopeGate({
                   ? { duration: 0.45, ease: 'easeOut' }
                   : { duration: 3.4, repeat: Infinity, ease: 'easeInOut' }
               }
-              className="absolute left-1/2 top-[50%] z-30 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
+              className="absolute left-1/2 top-[50%] z-30 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
             >
-              <div className="relative flex h-32 w-32 sm:h-36 sm:w-36 items-center justify-center rounded-full border-2 border-[#d7a86e]/65 bg-[#fff6f9]/85 p-1.5 shadow-[0_18px_42px_rgba(122,38,68,0.3)] backdrop-blur-sm">
-                <img
-                  src="./assets/images/real-rose-seal.png"
-                  alt="Real Pink Rose Seal"
-                  className="h-full w-full rounded-full object-cover shadow-inner"
-                />
+              <div className="relative flex h-36 w-36 sm:h-40 sm:w-40 items-center justify-center rounded-full border border-[#d7a86e]/55 bg-[#fff8fa]/35 p-1.5 shadow-[0_18px_40px_rgba(122,38,68,0.28)] backdrop-blur-[2px]">
+                <div className="relative h-full w-full overflow-hidden rounded-full border border-[#d7a86e]/40 flex items-center justify-center">
+                  <img
+                    src="./assets/images/wax-lily-seal.jpg"
+                    alt="Floral Wax Seal"
+                    className="h-full w-full object-cover scale-[1.48]"
+                    style={{
+                      WebkitMaskImage:
+                        'radial-gradient(circle, rgba(0,0,0,1) 52%, rgba(0,0,0,0.88) 62%, rgba(0,0,0,0) 76%)',
+                      maskImage:
+                        'radial-gradient(circle, rgba(0,0,0,1) 52%, rgba(0,0,0,0.88) 62%, rgba(0,0,0,0) 76%)',
+                    }}
+                  />
+                </div>
               </div>
-
-              <span className="mt-6 rounded-full border border-[#d7a86e]/45 bg-[#fff9fb]/92 px-5 py-2 text-center text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] text-[#7c324e] uppercase shadow-sm backdrop-blur-md whitespace-nowrap">
-                {content.envelopeTapHint}
-              </span>
             </motion.div>
           </div>
         </motion.div>
