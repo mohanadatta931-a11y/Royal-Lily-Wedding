@@ -8,6 +8,7 @@ import {
 } from './data/weddingContent';
 import { EnvelopeGate } from './components/EnvelopeGate';
 import { ScallopedCountdown } from './components/ScallopedCountdown';
+import { CoupleGallery } from './components/CoupleGallery';
 import { RsvpForm } from './components/RsvpForm';
 import { SilkPetalBackdrop } from './components/SilkPetalBackdrop';
 
@@ -35,7 +36,7 @@ export default function App() {
   useEffect(() => {
     const audio = new Audio('./assets/audio/music.mp3');
     audio.loop = true;
-    audio.volume = 0.4;
+    audio.volume = 0.45;
     audioRef.current = audio;
     return () => {
       audio.pause();
@@ -75,7 +76,7 @@ export default function App() {
   return (
     <div className="paper-canvas relative min-h-screen w-full text-[#4f2131]">
       <div className="paper-grain pointer-events-none fixed inset-0 z-0 opacity-75" />
-      <SilkPetalBackdrop />
+      <SilkPetalBackdrop zIndexClass="z-0" />
 
       {/* Opening Blush Envelope & Sculpted Flower Wax Seal Gate */}
       <EnvelopeGate
@@ -91,96 +92,104 @@ export default function App() {
       <button
         type="button"
         onClick={() => setLang((prev) => (prev === 'en' ? 'ar' : 'en'))}
-        className="fixed top-4 end-4 z-40 rounded-full border border-[#9c385e]/25 bg-[#fff8fa]/85 px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium tracking-wider text-[#6e3449] shadow-sm backdrop-blur-md transition hover:bg-[#fff8fa] cursor-pointer"
+        className="fixed top-4 end-4 z-40 rounded-full border border-[#9c385e]/25 bg-[#fff8fa]/88 px-4 py-1.5 text-[11px] font-medium tracking-wider text-[#6e3449] shadow-sm backdrop-blur-md transition hover:bg-[#fff8fa] cursor-pointer"
       >
-        {lang === 'en' ? 'العربية' : 'EN'}
+        {lang === 'en' ? 'العربية' : 'English'}
       </button>
 
       {/* Main Responsive Full-Width Stationery Experience */}
       <main className="relative z-10 w-full pb-20">
-        {/* HERO CARD — Responsive Edge-to-Edge Watercolor Framing */}
-        <section className="relative flex min-h-[92svh] w-full flex-col items-center justify-center overflow-hidden px-6 sm:px-12 py-16 text-center">
-          {/* Mobile full-frame watercolor */}
+        {/* HERO CARD — Surrounded by Lush REAL Pink & White Roses */}
+        <section className="relative flex min-h-[94svh] w-full flex-col items-center justify-center overflow-hidden px-4 sm:px-10 py-14 text-center">
+          {/* 4 Corner Real Pink & White Rose Sprays */}
           <img
-            src="./assets/images/floral-hero-frame.jpg"
+            src="./assets/images/rose-corner-real.jpg"
             alt=""
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover mix-blend-multiply opacity-95 md:hidden"
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-3 -left-3 h-40 w-40 sm:h-64 sm:w-64 lg:h-80 lg:w-80 object-contain mix-blend-multiply opacity-95"
+          />
+          <img
+            src="./assets/images/rose-corner-real.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-3 -right-3 h-40 w-40 sm:h-64 sm:w-64 lg:h-80 lg:w-80 object-contain mix-blend-multiply opacity-95"
+            style={{ transform: 'scaleX(-1)' }}
+          />
+          <img
+            src="./assets/images/rose-corner-real.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-3 -left-3 h-36 w-36 sm:h-56 sm:w-56 lg:h-72 lg:w-72 object-contain mix-blend-multiply opacity-92"
+            style={{ transform: 'scaleY(-1)' }}
+          />
+          <img
+            src="./assets/images/rose-corner-real.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-3 -right-3 h-36 w-36 sm:h-56 sm:w-56 lg:h-72 lg:w-72 object-contain mix-blend-multiply opacity-92"
+            style={{ transform: 'scale(-1, -1)' }}
           />
 
-          {/* Tablet / Desktop balanced side-flanked floral framing so full-screen width stays lush without cropping */}
-          <img
-            src="./assets/images/floral-hero-frame.jpg"
-            alt=""
-            className="pointer-events-none hidden md:block absolute top-0 left-0 h-full w-[44vw] max-w-[540px] object-cover object-left mix-blend-multiply opacity-95"
-            style={{
-              WebkitMaskImage:
-                'linear-gradient(to right, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 100%)',
-              maskImage:
-                'linear-gradient(to right, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 100%)',
-            }}
-          />
-          <img
-            src="./assets/images/floral-hero-frame.jpg"
-            alt=""
-            className="pointer-events-none hidden md:block absolute top-0 right-0 h-full w-[44vw] max-w-[540px] object-cover object-right mix-blend-multiply opacity-95"
-            style={{
-              WebkitMaskImage:
-                'linear-gradient(to left, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 100%)',
-              maskImage:
-                'linear-gradient(to left, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 100%)',
-            }}
-          />
-
+          {/* Center Oval Wreath of Real Pink & White Garden Roses Surrounding Couple Names */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={gateOpen ? { opacity: 1, y: 0 } : { opacity: 0.92, y: 0 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex max-w-xl flex-col items-center"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={gateOpen ? { opacity: 1, scale: 1 } : { opacity: 0.96, scale: 1 }}
+            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex w-full max-w-[440px] sm:max-w-[540px] aspect-[3/4] flex-col items-center justify-center px-10 py-14"
           >
-            <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.28em] text-[#8b5c6d] uppercase">
-              {content.ourWeddingDay}
-            </p>
+            <img
+              src="./assets/images/rose-arch-real.jpg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-contain mix-blend-multiply"
+            />
 
-            <h1 className="font-script mt-5 text-[3.5rem] sm:text-[4.6rem] lg:text-[5.25rem] leading-[1.08] text-[#9c385e]">
-              <span className="block">{content.coupleFirst}</span>
-              <span className="font-serif my-1 block text-2xl sm:text-3xl italic text-[#a85573]">
-                &amp;
-              </span>
-              <span className="block">{content.coupleSecond}</span>
-            </h1>
+            <div className="relative z-10 flex max-w-[260px] sm:max-w-[310px] flex-col items-center">
+              <p className="text-[9.5px] sm:text-[10.5px] font-medium tracking-[0.26em] text-[#8b5c6d] uppercase">
+                {content.ourWeddingDay}
+              </p>
 
-            <p
-              dir="ltr"
-              className="font-serif mt-6 text-lg sm:text-xl tracking-[0.24em] text-[#4f2131]"
-            >
-              {content.dateFormatted}
-            </p>
-            <p className="mt-1.5 text-[10px] sm:text-[11px] font-medium tracking-[0.26em] text-[#8b5c6d] uppercase">
-              {content.venueShort}
-            </p>
+              <h1 className="font-script mt-3 text-[3.1rem] sm:text-[4.25rem] leading-[1.06] text-[#9c385e]">
+                <span className="block">{content.coupleFirst}</span>
+                <span className="font-serif my-0.5 block text-2xl sm:text-3xl italic text-[#a85573]">
+                  {content.coupleConnector}
+                </span>
+                <span className="block">{content.coupleSecond}</span>
+              </h1>
 
-            <div className="my-5 h-px w-16 bg-[#9c385e]/30" />
+              <p
+                dir="ltr"
+                className="font-serif mt-4 text-base sm:text-xl tracking-[0.24em] text-[#4f2131]"
+              >
+                {content.dateFormatted}
+              </p>
+              <p className="mt-1 text-[9.5px] sm:text-[10.5px] font-medium tracking-[0.24em] text-[#8b5c6d] uppercase">
+                {content.venueShort}
+              </p>
 
-            <p className="max-w-sm text-[11px] sm:text-xs leading-[1.95] tracking-[0.16em] text-[#6e3449] uppercase">
-              {content.heroRequest}
-            </p>
+              <div className="my-3.5 h-px w-14 bg-[#9c385e]/30" />
 
-            <button
-              type="button"
-              onClick={() => scrollToSection('rsvp')}
-              className="pill-btn-rose mt-7 rounded-full px-8 py-3.5 text-[11px] font-semibold tracking-[0.2em] uppercase cursor-pointer"
-            >
-              {content.confirmCta}
-            </button>
+              <p className="max-w-[220px] sm:max-w-[265px] text-[9.5px] sm:text-[10.5px] leading-[1.85] tracking-[0.14em] text-[#6e3449] uppercase">
+                {content.heroRequest}
+              </p>
 
-            <button
-              type="button"
-              aria-label={isRtl ? 'التمرير للأسفل' : 'Scroll down'}
-              onClick={() => scrollToSection('countdown')}
-              className="animate-float-slow mt-8 text-[#9c385e]/70 transition hover:text-[#9c385e] cursor-pointer"
-            >
-              <ChevronDown className="h-5 w-5" />
-            </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('rsvp')}
+                className="pill-btn-rose mt-5 rounded-full px-6 py-2.5 sm:px-7 sm:py-3 text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase cursor-pointer"
+              >
+                {content.confirmCta}
+              </button>
+
+              <button
+                type="button"
+                aria-label={isRtl ? 'التمرير للأسفل' : 'Scroll down'}
+                onClick={() => scrollToSection('countdown')}
+                className="animate-float-slow mt-4 text-[#9c385e]/70 transition hover:text-[#9c385e] cursor-pointer"
+              >
+                <ChevronDown className="h-5 w-5" />
+              </button>
+            </div>
           </motion.div>
         </section>
 
@@ -206,7 +215,6 @@ export default function App() {
           </p>
 
           <div className="mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            {/* Feathered Resort Illustration */}
             <div className="lg:col-span-6">
               <img
                 src="./assets/images/royal-hawaiian-vignette.jpg"
@@ -248,7 +256,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Minimal Tropical Trio Divider */}
               <div className="my-7 flex items-center justify-center lg:justify-start gap-3 text-[#c1768e]/75">
                 <span className="h-px w-10 bg-[#9c385e]/20" />
                 <span className="text-xs">✿</span>
@@ -257,7 +264,6 @@ export default function App() {
                 <span className="h-px w-10 bg-[#9c385e]/20" />
               </div>
 
-              {/* Action Buttons */}
               <div className="mx-auto lg:mx-0 flex max-w-[300px] sm:max-w-md flex-col sm:flex-row gap-3">
                 <a
                   href={content.mapUrl}
@@ -286,7 +292,7 @@ export default function App() {
           </div>
         </motion.section>
 
-        {/* ITINERARY — OUR PLAN FOR THE BIG DAY */}
+        {/* SIMPLE 4-STEP WEDDING SCHEDULE */}
         <motion.section
           id="itinerary"
           initial={{ opacity: 0, y: 24 }}
@@ -320,6 +326,9 @@ export default function App() {
             ))}
           </div>
         </motion.section>
+
+        {/* FEATURED COUPLE PORTRAIT + 6-PHOTO GALLERY */}
+        <CoupleGallery content={content} />
 
         {/* RSVP SECTION */}
         <RsvpForm content={content} initialGuest={guestName} />

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-interface PetalParticle {
+interface RosePetal {
   x: number;
   y: number;
   size: number;
@@ -9,19 +9,23 @@ interface PetalParticle {
   angle: number;
   spin: number;
   swayOffset: number;
+  flipSpeed: number;
   opacity: number;
-  kind: 'petal' | 'mote';
-  hue: string;
+  palette: 'pink' | 'blush' | 'white' | 'rose';
 }
 
-const PETAL_COLORS = [
-  'rgba(235, 168, 192, 0.45)',
-  'rgba(218, 134, 164, 0.35)',
-  'rgba(249, 214, 226, 0.55)',
-  'rgba(215, 168, 110, 0.32)',
-];
+const PALETTES: Record<RosePetal['palette'], [string, string]> = {
+  pink: ['#f5b4c8', '#d97a98'],
+  blush: ['#fbe2ea', '#eeaec3'],
+  white: ['#fffdfb', '#f1dde4'],
+  rose: ['#e896b0', '#bf5e7e'],
+};
 
-export function SilkPetalBackdrop() {
+interface SilkPetalBackdropProps {
+  zIndexClass?: string;
+}
+
+export function SilkPetalBackdrop({ zIndexClass = 'z-0' }: SilkPetalBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -44,19 +48,20 @@ export function SilkPetalBackdrop() {
     };
     window.addEventListener('resize', handleResize);
 
-    const count = width >= 768 ? 18 : 12;
-    const particles: PetalParticle[] = Array.from({ length: count }, (_, i) => ({
+    const kinds: RosePetal['palette'][] = ['pink', 'blush', 'white', 'rose'];
+    const count = width >= 768 ? 22 : 14;
+    const petals: RosePetal[] = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      size: i % 3 === 0 ? 2 + Math.random() * 2 : 5 + Math.random() * 5.5,
-      speedY: 0.1 + Math.random() * 0.16,
-      speedX: (Math.random() - 0.5) * 0.1,
+      size: 7 + Math.random() * 8,
+      speedY: 0.18 + Math.random() * 0.28,
+      speedX: (Math.random() - 0.5) * 0.18,
       angle: Math.random() * Math.PI * 2,
-      spin: (Math.random() - 0.5) * 0.004,
+      spin: (Math.random() - 0.5) * 0.008,
       swayOffset: Math.random() * Math.PI * 2,
-      opacity: 0.24 + Math.random() * 0.36,
-      kind: i % 3 === 0 ? 'mote' : 'petal',
-      hue: PETAL_COLORS[i % PETAL_COLORS.length],
+      flipSpeed: 0.7 + Math.random() * 0.9,
+      opacity: 0.52 + Math.random() * 0.34,
+      palette: kinds[i % kinds.length],
     }));
 
     let rafId = 0;
@@ -68,54 +73,63 @@ export function SilkPetalBackdrop() {
         return;
       }
 
-      tick += 0.007;
+      tick += 0.009;
       ctx.clearRect(0, 0, width, height);
 
-      for (const p of particles) {
+      for (const p of petals) {
         p.y += p.speedY;
-        p.x += p.speedX + Math.sin(tick + p.swayOffset) * 0.16;
+        p.x += p.speedX + Math.sin(tick * 1.15 + p.swayOffset) * 0.28;
         p.angle += p.spin;
 
-        if (p.y > height + 24) {
-          p.y = -20;
+        if (p.y > height + 30) {
+          p.y = -26;
           p.x = Math.random() * width;
         }
-        if (p.x > width + 24) p.x = -20;
-        if (p.x < -24) p.x = width + 20;
+        if (p.x > width + 30) p.x = -26;
+        if (p.x < -30) p.x = width + 26;
+
+        const [lightCol, darkCol] = PALETTES[p.palette];
+        const flipScale = 0.58 + 0.42 * Math.sin(tick * p.flipSpeed + p.swayOffset);
 
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.angle);
+        ctx.scale(flipScale, 1);
         ctx.globalAlpha = p.opacity;
 
-        if (p.kind === 'mote') {
-          ctx.fillStyle = 'rgba(215, 168, 110, 0.55)';
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          // Soft organic watercolor petal silhouette
-          ctx.fillStyle = p.hue;
-          ctx.beginPath();
-          ctx.moveTo(0, -p.size);
-          ctx.bezierCurveTo(
-            p.size * 0.85,
-            -p.size * 0.45,
-            p.size * 0.75,
-            p.size * 0.75,
-            0,
-            p.size
-          );
-          ctx.bezierCurveTo(
-            -p.size * 0.75,
-            p.size * 0.75,
-            -p.size * 0.85,
-            -p.size * 0.45,
-            0,
-            -p.size
-          );
-          ctx.fill();
-        }
+        // Realistic organic curved rose petal with soft depth gradient
+        const grad = ctx.createLinearGradient(-p.size, -p.size, p.size, p.size);
+        grad.addColorStop(0, lightCol);
+        grad.addColorStop(1, darkCol);
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.moveTo(0, p.size * 0.9);
+        ctx.bezierCurveTo(
+          p.size * 0.95,
+          p.size * 0.55,
+          p.size * 1.05,
+          -p.size * 0.55,
+          p.size * 0.22,
+          -p.size * 0.92
+        );
+        ctx.quadraticCurveTo(0, -p.size * 0.72, -p.size * 0.22, -p.size * 0.92);
+        ctx.bezierCurveTo(
+          -p.size * 1.05,
+          -p.size * 0.55,
+          -p.size * 0.95,
+          p.size * 0.55,
+          0,
+          p.size * 0.9
+        );
+        ctx.closePath();
+        ctx.fill();
+
+        // Delicate soft rim highlight
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+
         ctx.restore();
       }
 
@@ -132,9 +146,8 @@ export function SilkPetalBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className={`pointer-events-none fixed inset-0 ${zIndexClass} overflow-hidden`}
     >
-      {/* Ultra-smooth GPU ambient silk aura */}
       <div className="silk-orb silk-orb-1" />
       <div className="silk-orb silk-orb-2" />
       <canvas ref={canvasRef} className="h-full w-full" />

@@ -17,6 +17,11 @@ export interface ItineraryItem {
   title: string;
 }
 
+export interface GalleryItem {
+  src: string;
+  caption: string;
+}
+
 export interface WeddingLocaleData {
   monogramLeft: string;
   monogramRight: string;
@@ -50,6 +55,12 @@ export interface WeddingLocaleData {
   itineraryTitle: string;
   itinerarySub: string;
   itineraryItems: ItineraryItem[];
+  portraitTitle: string;
+  portraitSub: string;
+  portraitCaption: string;
+  galleryTitle: string;
+  gallerySub: string;
+  galleryItems: GalleryItem[];
   rsvpHeading: string;
   rsvpDeadline: string;
   fullNameLabel: string;
@@ -116,6 +127,19 @@ export const WEDDING_CONTENT: Record<Language, WeddingLocaleData> = {
       { time: '7:30 PM', title: 'Dinner Reception' },
       { time: '9:00 PM', title: 'Celebration & First Dance' },
     ],
+    portraitTitle: 'Together Forever',
+    portraitSub: 'A FAVORITE MOMENT',
+    portraitCaption: 'Every chapter led us right here.',
+    galleryTitle: 'Our Memories',
+    gallerySub: 'MOMENTS WE CHERISH',
+    galleryItems: [
+      { src: './assets/gallery/photo-1.jpg', caption: 'By the quiet sea' },
+      { src: './assets/gallery/photo-2.jpg', caption: 'Hand in hand' },
+      { src: './assets/gallery/photo-3.jpg', caption: 'Morning coffee laughter' },
+      { src: './assets/gallery/photo-4.jpg', caption: 'Winter nights together' },
+      { src: './assets/gallery/photo-5.jpg', caption: 'Evening smiles' },
+      { src: './assets/gallery/photo-6.jpg', caption: 'Under the blue sky' },
+    ],
     rsvpHeading: 'R S V P',
     rsvpDeadline: 'KINDLY RESPOND BY JUNE 20, 2027',
     fullNameLabel: 'FULL NAME *',
@@ -178,6 +202,19 @@ export const WEDDING_CONTENT: Record<Language, WeddingLocaleData> = {
       { time: '٦:٠٠ م', title: 'مراسم الزفاف' },
       { time: '٧:٣٠ م', title: 'مأدبة العشاء' },
       { time: '٩:٠٠ م', title: 'الرقصة الأولى والاحتفال' },
+    ],
+    portraitTitle: 'معاً للأبد',
+    portraitSub: 'لحظة نعتز بها',
+    portraitCaption: 'كل فصل من حكايتنا كان يقودنا لهذه اللحظة.',
+    galleryTitle: 'معرض صورنا',
+    gallerySub: 'أجمل ذكرياتنا معاً',
+    galleryItems: [
+      { src: './assets/gallery/photo-1.jpg', caption: 'على شاطئ هادئ' },
+      { src: './assets/gallery/photo-2.jpg', caption: 'يداً بيد' },
+      { src: './assets/gallery/photo-3.jpg', caption: 'ضحكة الصباح' },
+      { src: './assets/gallery/photo-4.jpg', caption: 'دفء الشتاء معاً' },
+      { src: './assets/gallery/photo-5.jpg', caption: 'ابتسامة المساء' },
+      { src: './assets/gallery/photo-6.jpg', caption: 'تحت السماء الصافية' },
     ],
     rsvpHeading: 'تأكيد الحضور',
     rsvpDeadline: 'نرجو الرد قبل ٢٠ يونيو ٢٠٢٧',

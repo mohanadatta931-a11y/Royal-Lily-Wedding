@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Language, WeddingLocaleData } from '../data/weddingContent';
+import { SilkPetalBackdrop } from './SilkPetalBackdrop';
 
 interface EnvelopeGateProps {
   isOpen: boolean;
@@ -26,7 +27,7 @@ export function EnvelopeGate({
     setOpening(true);
     setTimeout(() => {
       onOpen();
-    }, 1050);
+    }, 1100);
   };
 
   return (
@@ -35,30 +36,85 @@ export function EnvelopeGate({
         <motion.div
           key="envelope-gate"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } }}
           className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden select-none"
           style={{
-            background: 'radial-gradient(circle at 50% 35%, #fbe3eb 0%, #f4c6d5 58%, #ebb5c7 100%)',
+            background:
+              'radial-gradient(circle at 50% 42%, #fff5f8 0%, #f8dce6 56%, #eec3d3 100%)',
           }}
         >
-          {/* Paper texture overlay */}
+          {/* Paper texture */}
           <div className="paper-grain pointer-events-none absolute inset-0" />
 
+          {/* Floating real pink & white rose petals on pre-open gate */}
+          <SilkPetalBackdrop zIndexClass="z-10" />
+
           {/* Language Switcher on Gate */}
-          <div className="absolute top-4 end-4 z-30">
+          <div className="absolute top-4 end-4 z-40">
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onToggleLang();
               }}
-              className="rounded-full border border-[#9c385e]/25 bg-[#fff8fa]/75 px-3.5 py-1.5 text-xs font-medium tracking-wider text-[#6e3449] backdrop-blur-md transition hover:bg-[#fff8fa]"
+              className="rounded-full border border-[#9c385e]/25 bg-[#fff9fb]/85 px-4 py-1.5 text-xs font-medium tracking-wider text-[#6e3449] shadow-sm backdrop-blur-md transition hover:bg-[#fff9fb] cursor-pointer"
             >
               {lang === 'en' ? 'العربية' : 'English'}
             </button>
           </div>
 
-          {/* Full-Bleed Envelope Architecture */}
+          {/* Real Photorealistic Pink & White Rose Sprays Framing the Gate */}
+          <motion.img
+            src="./assets/images/rose-corner-real.jpg"
+            alt=""
+            aria-hidden="true"
+            animate={opening ? { opacity: 0, scale: 1.08 } : { opacity: 0.96, scale: [1, 1.025, 1] }}
+            transition={
+              opening ? { duration: 0.7 } : { duration: 9, repeat: Infinity, ease: 'easeInOut' }
+            }
+            className="pointer-events-none fixed -top-4 -left-4 z-20 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80 object-contain mix-blend-multiply"
+          />
+          <motion.img
+            src="./assets/images/rose-corner-real.jpg"
+            alt=""
+            aria-hidden="true"
+            animate={opening ? { opacity: 0, scale: 1.08 } : { opacity: 0.96, scale: [1, 1.025, 1] }}
+            transition={
+              opening
+                ? { duration: 0.7 }
+                : { duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }
+            }
+            className="pointer-events-none fixed -top-4 -right-4 z-20 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80 object-contain mix-blend-multiply"
+            style={{ transform: 'scaleX(-1)' }}
+          />
+          <motion.img
+            src="./assets/images/rose-corner-real.jpg"
+            alt=""
+            aria-hidden="true"
+            animate={opening ? { opacity: 0, scale: 1.08 } : { opacity: 0.92, scale: [1, 1.02, 1] }}
+            transition={
+              opening
+                ? { duration: 0.7 }
+                : { duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }
+            }
+            className="pointer-events-none fixed -bottom-4 -left-4 z-20 h-40 w-40 sm:h-56 sm:w-56 md:h-72 md:w-72 object-contain mix-blend-multiply"
+            style={{ transform: 'scaleY(-1)' }}
+          />
+          <motion.img
+            src="./assets/images/rose-corner-real.jpg"
+            alt=""
+            aria-hidden="true"
+            animate={opening ? { opacity: 0, scale: 1.08 } : { opacity: 0.92, scale: [1, 1.02, 1] }}
+            transition={
+              opening
+                ? { duration: 0.7 }
+                : { duration: 9.5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }
+            }
+            className="pointer-events-none fixed -bottom-4 -right-4 z-20 h-40 w-40 sm:h-56 sm:w-56 md:h-72 md:w-72 object-contain mix-blend-multiply"
+            style={{ transform: 'scale(-1, -1)' }}
+          />
+
+          {/* Full-Viewport Luxury Satin Envelope */}
           <div
             role="button"
             tabIndex={0}
@@ -70,161 +126,165 @@ export function EnvelopeGate({
                 handleUnseal();
               }
             }}
-            className="relative h-full w-full cursor-pointer overflow-hidden"
+            className="relative z-30 h-full w-full max-w-[680px] sm:h-[82vh] sm:max-h-[760px] sm:w-[90vw] cursor-pointer overflow-hidden sm:rounded-[32px] sm:border sm:border-[#c88d9f]/45 sm:shadow-[0_38px_90px_-20px_rgba(116,36,64,0.34)]"
             style={{ perspective: '1600px' }}
           >
-            {/* Inner Invitation Card Glimpse Rising When Opening */}
+            {/* Subtle Satin Gold-Rose Inner Border */}
+            <div className="pointer-events-none absolute inset-3 sm:inset-4 z-30 rounded-[24px] border border-[#d7a86e]/35" />
+
+            {/* Rising Inner Invitation Card Glimpse */}
             <motion.div
               animate={
                 opening
-                  ? { y: '-8%', scale: 1.02, opacity: 1 }
-                  : { y: '8%', scale: 0.96, opacity: 0 }
+                  ? { y: '-10%', scale: 1.03, opacity: 1 }
+                  : { y: '8%', scale: 0.95, opacity: 0 }
               }
-              transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-6 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-xl top-[16%] bottom-10 rounded-t-2xl bg-[#fceef2] shadow-xl flex flex-col items-center justify-center text-center px-6"
+              transition={{ duration: 0.88, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-7 sm:inset-x-10 top-[14%] bottom-8 rounded-t-[26px] border border-[#d7a86e]/35 bg-[#fff9fb] shadow-2xl flex flex-col items-center justify-center text-center px-6"
             >
               <p className="text-[10px] tracking-[0.28em] text-[#8b5c6d] uppercase">
                 {content.ourWeddingDay}
               </p>
-              <p className="font-script mt-3 text-4xl text-[#9c385e]">
-                {content.coupleFirst} &amp; {content.coupleSecond}
+              <p className="font-script mt-3 text-4xl sm:text-5xl text-[#9c385e]">
+                {content.coupleFirst} {content.coupleConnector} {content.coupleSecond}
               </p>
-              <p className="font-serif mt-2 text-xs tracking-[0.22em] text-[#6e3449]">
+              <p dir="ltr" className="font-serif mt-2 text-sm tracking-[0.24em] text-[#6e3449]">
                 {content.dateFormatted}
               </p>
             </motion.div>
 
-            {/* Bottom Pocket Flaps (Left, Right, Bottom Triangular Overlap) */}
+            {/* Bottom Pocket Folds (Crisp Beveled Satin Paper) */}
             <motion.div
-              animate={opening ? { y: '105%', opacity: 0 } : { y: '0%', opacity: 1 }}
-              transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              animate={opening ? { y: '108%', opacity: 0 } : { y: '0%', opacity: 1 }}
+              transition={{ duration: 0.9, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
               className="pointer-events-none absolute inset-0 z-10"
             >
-              <svg
-                viewBox="0 0 500 900"
-                preserveAspectRatio="none"
-                className="h-full w-full"
-              >
+              <svg viewBox="0 0 600 800" preserveAspectRatio="none" className="h-full w-full">
                 <defs>
-                  <linearGradient id="leftFlap" x1="0%" y1="0%" x2="100%" y2="50%">
-                    <stop offset="0%" stopColor="#f3c4d3" />
-                    <stop offset="100%" stopColor="#eab3c5" />
+                  <linearGradient id="leftPocketLux" x1="0%" y1="0%" x2="100%" y2="60%">
+                    <stop offset="0%" stopColor="#f7d5e1" />
+                    <stop offset="100%" stopColor="#ebb8ca" />
                   </linearGradient>
-                  <linearGradient id="rightFlap" x1="100%" y1="0%" x2="0%" y2="50%">
-                    <stop offset="0%" stopColor="#f3c4d3" />
-                    <stop offset="100%" stopColor="#ebb6c8" />
+                  <linearGradient id="rightPocketLux" x1="100%" y1="0%" x2="0%" y2="60%">
+                    <stop offset="0%" stopColor="#f7d5e1" />
+                    <stop offset="100%" stopColor="#eab5c8" />
                   </linearGradient>
-                  <linearGradient id="bottomFlap" x1="50%" y1="0%" x2="50%" y2="100%">
-                    <stop offset="0%" stopColor="#f7cfdc" />
-                    <stop offset="100%" stopColor="#eeb8ca" />
+                  <linearGradient id="bottomPocketLux" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stopColor="#fbe2ea" />
+                    <stop offset="55%" stopColor="#f4c7d6" />
+                    <stop offset="100%" stopColor="#eab4c7" />
                   </linearGradient>
-                  <filter id="creaseShadow" x="-10%" y="-10%" width="120%" height="120%">
-                    <feDropShadow dx="0" dy="-3" stdDeviation="6" floodColor="#7c2848" floodOpacity="0.16" />
+                  <filter id="luxCrease" x="-10%" y="-10%" width="120%" height="120%">
+                    <feDropShadow
+                      dx="0"
+                      dy="-4"
+                      stdDeviation="7"
+                      floodColor="#7c2848"
+                      floodOpacity="0.16"
+                    />
                   </filter>
                 </defs>
-
-                {/* Left side fold */}
-                <polygon points="0,335 250,490 0,900" fill="url(#leftFlap)" />
-                {/* Right side fold */}
-                <polygon points="500,335 250,490 500,900" fill="url(#rightFlap)" />
-                {/* Bottom overlapping pocket */}
+                <polygon points="0,280 300,455 0,800" fill="url(#leftPocketLux)" />
+                <polygon points="600,280 300,455 600,800" fill="url(#rightPocketLux)" />
                 <polygon
-                  points="0,900 250,455 500,900"
-                  fill="url(#bottomFlap)"
-                  filter="url(#creaseShadow)"
+                  points="0,800 300,395 600,800"
+                  fill="url(#bottomPocketLux)"
+                  filter="url(#luxCrease)"
                 />
-                {/* Crisp subtle gold/rose seam highlights */}
+                {/* Fine gold-rose bevel seam */}
                 <polyline
-                  points="0,900 250,455 500,900"
+                  points="0,800 300,395 600,800"
                   fill="none"
-                  stroke="rgba(166, 58, 100, 0.14)"
+                  stroke="rgba(215, 168, 110, 0.45)"
                   strokeWidth="1.2"
                 />
               </svg>
             </motion.div>
 
-            {/* Top Envelope Triangular Flap (3D Rotate Open on Click) */}
+            {/* Top Satin Envelope Flap (3D Rotate Open) */}
             <motion.div
               style={{ transformOrigin: 'top center' }}
-              animate={
-                opening
-                  ? { rotateX: -165, opacity: 0.15 }
-                  : { rotateX: 0, opacity: 1 }
-              }
-              transition={{ duration: 0.78, ease: [0.4, 0, 0.2, 1] }}
-              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[55%]"
+              animate={opening ? { rotateX: -168, opacity: 0.1 } : { rotateX: 0, opacity: 1 }}
+              transition={{ duration: 0.82, ease: [0.4, 0, 0.2, 1] }}
+              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[56%]"
             >
               <svg
-                viewBox="0 0 500 500"
+                viewBox="0 0 600 480"
                 preserveAspectRatio="none"
                 className="h-full w-full envelope-crease-shadow"
               >
                 <defs>
-                  <linearGradient id="topFlapGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-                    <stop offset="0%" stopColor="#f8d2df" />
-                    <stop offset="75%" stopColor="#f3c2d2" />
-                    <stop offset="100%" stopColor="#eab0c4" />
+                  <linearGradient id="topFlapLux" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stopColor="#fff3f7" />
+                    <stop offset="65%" stopColor="#f6cddb" />
+                    <stop offset="100%" stopColor="#ebb4c7" />
                   </linearGradient>
                 </defs>
                 <path
-                  d="M0,0 L500,0 L500,332 Q250,515 0,332 Z"
-                  fill="url(#topFlapGrad)"
+                  d="M0,0 L600,0 L600,310 Q300,485 0,310 Z"
+                  fill="url(#topFlapLux)"
                 />
                 <path
-                  d="M0,332 Q250,515 500,332"
+                  d="M0,310 Q300,485 600,310"
                   fill="none"
-                  stroke="rgba(156, 56, 94, 0.18)"
+                  stroke="rgba(215, 168, 110, 0.55)"
                   strokeWidth="1.4"
                 />
               </svg>
 
-              {/* Monogram M | S */}
-              <div className="absolute inset-x-0 top-[26%] flex flex-col items-center justify-center px-6 text-center">
-                {guestName && (
-                  <p className="mb-3 text-[11px] tracking-[0.22em] text-[#7e3b53] uppercase">
-                    {content.guestPrefix} <span className="font-semibold">{guestName}</span>
-                  </p>
-                )}
+              {/* Engraved Monogram & Personal Guest Note */}
+              <div className="absolute inset-x-0 top-[20%] flex flex-col items-center justify-center px-6 text-center">
+                <p className="text-[9.5px] sm:text-[10.5px] font-medium tracking-[0.3em] text-[#8b5c6d] uppercase">
+                  {guestName ? `${content.guestPrefix} ${guestName}` : content.ourWeddingDay}
+                </p>
+
                 <div
                   dir="ltr"
-                  className="font-serif flex items-center gap-4 text-[2.6rem] sm:text-[3.1rem] font-light tracking-[0.06em] text-[#9c385e]"
+                  className="font-serif mt-3 flex items-center gap-4 text-[2.85rem] sm:text-[3.5rem] font-light tracking-[0.06em] text-[#8e2d52]"
                 >
                   <span>{content.monogramLeft}</span>
-                  <span className="h-9 w-px bg-[#9c385e]/45" />
+                  <span className="h-10 w-px bg-gradient-to-b from-transparent via-[#c79862] to-transparent" />
                   <span>{content.monogramRight}</span>
                 </div>
+
+                <p className="mt-1.5 font-serif italic text-xs sm:text-sm text-[#7a4b5d]">
+                  {content.coupleFirst} {content.coupleConnector} {content.coupleSecond}
+                </p>
               </div>
             </motion.div>
 
-            {/* Center 3D Sculpted Hibiscus Lily Wax Seal */}
+            {/* Luxury Sculpted Wax Seal Medallion */}
             <motion.div
               animate={
                 opening
-                  ? { scale: 1.18, opacity: 0, y: -60 }
-                  : { scale: [1, 1.045, 1], opacity: 1, y: 0 }
+                  ? { scale: 1.2, opacity: 0, y: -56 }
+                  : { scale: [1, 1.038, 1], opacity: 1, y: 0 }
               }
               transition={
                 opening
                   ? { duration: 0.45, ease: 'easeOut' }
-                  : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
+                  : { duration: 3.4, repeat: Infinity, ease: 'easeInOut' }
               }
-              className="absolute left-1/2 top-[48%] z-30 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
+              className="absolute left-1/2 top-[50%] z-30 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
             >
-              <div className="relative h-32 w-32 sm:h-36 sm:w-36 flex items-center justify-center drop-shadow-[0_14px_26px_rgba(122,38,68,0.28)]">
-                <img
-                  src="./assets/images/wax-lily-seal.jpg"
-                  alt="Floral Wax Seal"
-                  className="h-full w-full object-cover scale-125"
-                  style={{
-                    WebkitMaskImage:
-                      'radial-gradient(circle, rgba(0,0,0,1) 44%, rgba(0,0,0,0.85) 54%, rgba(0,0,0,0) 68%)',
-                    maskImage:
-                      'radial-gradient(circle, rgba(0,0,0,1) 44%, rgba(0,0,0,0.85) 54%, rgba(0,0,0,0) 68%)',
-                  }}
-                />
+              {/* Double antique rose-gold embossed halo */}
+              <div className="relative flex h-36 w-36 sm:h-40 sm:w-40 items-center justify-center rounded-full border border-[#d7a86e]/55 bg-[#fff8fa]/30 p-1.5 shadow-[0_18px_40px_rgba(122,38,68,0.28)] backdrop-blur-[2px]">
+                <div className="relative h-full w-full overflow-hidden rounded-full border border-[#d7a86e]/40 flex items-center justify-center">
+                  <img
+                    src="./assets/images/wax-lily-seal.jpg"
+                    alt="Luxury Floral Wax Seal"
+                    className="h-full w-full object-cover scale-[1.48]"
+                    style={{
+                      WebkitMaskImage:
+                        'radial-gradient(circle, rgba(0,0,0,1) 52%, rgba(0,0,0,0.88) 62%, rgba(0,0,0,0) 76%)',
+                      maskImage:
+                        'radial-gradient(circle, rgba(0,0,0,1) 52%, rgba(0,0,0,0.88) 62%, rgba(0,0,0,0) 76%)',
+                    }}
+                  />
+                </div>
               </div>
 
-              <span className="mt-5 rounded-full bg-[#fff8fa]/70 px-4 py-1.5 text-center text-[10px] sm:text-[11px] font-medium tracking-[0.14em] text-[#7c3750] uppercase backdrop-blur-sm whitespace-nowrap">
+              <span className="mt-6 rounded-full border border-[#d7a86e]/45 bg-[#fff9fb]/88 px-5 py-2 text-center text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] text-[#7c324e] uppercase shadow-sm backdrop-blur-md whitespace-nowrap">
                 {content.envelopeTapHint}
               </span>
             </motion.div>
