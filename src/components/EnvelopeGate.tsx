@@ -65,8 +65,8 @@ export function EnvelopeGate({
             />
           </motion.div>
 
-          {/* Language Switcher — placed cleanly clear of notch & top-right roses */}
-          <div className="absolute top-12 end-4 z-50">
+          {/* Language Switcher — centered clear of notch and top corner roses */}
+          <div className="absolute top-10 sm:top-5 left-1/2 -translate-x-1/2 z-50">
             <button
               type="button"
               onClick={(e) => {

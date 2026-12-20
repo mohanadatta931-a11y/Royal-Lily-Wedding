@@ -102,7 +102,7 @@ export default function App() {
       <button
         type="button"
         onClick={() => setLang((prev) => (prev === 'en' ? 'ar' : 'en'))}
-        className="fixed top-4 end-4 z-40 rounded-full border border-[#9c385e]/25 bg-[#fff8fa]/90 px-4 py-1.5 text-[11px] font-medium tracking-wider text-[#6e3449] shadow-sm backdrop-blur-md transition hover:bg-[#fff8fa] cursor-pointer"
+        className="fixed top-10 sm:top-5 left-1/2 -translate-x-1/2 z-40 rounded-full border border-[#9c385e]/25 bg-[#fff8fa]/90 px-4 py-1 text-[11px] font-medium tracking-wider text-[#6e3449] shadow-sm backdrop-blur-md transition hover:bg-[#fff8fa] cursor-pointer"
       >
         {lang === 'en' ? 'العربية' : 'English'}
       </button>
