@@ -23,9 +23,10 @@ const PALETTES: Record<RosePetal['palette'], [string, string]> = {
 
 interface SilkPetalBackdropProps {
   zIndexClass?: string;
+  petalCount?: number;
 }
 
-export function SilkPetalBackdrop({ zIndexClass = 'z-0' }: SilkPetalBackdropProps) {
+export function SilkPetalBackdrop({ zIndexClass = 'z-0', petalCount }: SilkPetalBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export function SilkPetalBackdrop({ zIndexClass = 'z-0' }: SilkPetalBackdropProp
     window.addEventListener('resize', handleResize);
 
     const kinds: RosePetal['palette'][] = ['pink', 'blush', 'white', 'rose'];
-    const count = width >= 768 ? 22 : 14;
+    const count = petalCount ?? (width >= 768 ? 24 : 15);
     const petals: RosePetal[] = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,

@@ -44,7 +44,26 @@ export function EnvelopeGate({
           }}
         >
           <div className="paper-grain pointer-events-none absolute inset-0" />
-          <SilkPetalBackdrop zIndexClass="z-10" />
+          {/* Lush romantic ambient rose glows & extra falling petals on gate */}
+          <div className="silk-orb silk-orb-1" />
+          <div className="silk-orb silk-orb-2" />
+          <SilkPetalBackdrop zIndexClass="z-10" petalCount={38} />
+
+          {/* Side decorative real rose wreath accents behind the envelope on desktop */}
+          <motion.div
+            animate={opening ? { opacity: 0, scale: 1.05 } : { opacity: 0.42, scale: [1, 1.03, 1] }}
+            transition={
+              opening ? { duration: 0.55 } : { duration: 12, repeat: Infinity, ease: 'easeInOut' }
+            }
+            className="pointer-events-none fixed inset-0 z-10 flex items-center justify-center"
+          >
+            <img
+              src="./assets/images/rose-arch-real.png"
+              alt=""
+              aria-hidden="true"
+              className="h-[108vh] w-auto max-w-none object-contain opacity-90"
+            />
+          </motion.div>
 
           {/* Language Switcher */}
           <div className="absolute top-4 end-4 z-40">

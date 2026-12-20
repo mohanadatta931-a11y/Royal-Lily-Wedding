@@ -37,8 +37,19 @@ export default function App() {
     const audio = new Audio('./assets/audio/wedding-sound.mp3');
     audio.loop = true;
     audio.volume = 0.48;
-    audio.preload = 'metadata';
+    audio.preload = 'auto';
     audioRef.current = audio;
+
+    const wantsAutoplay =
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('autoplay') === '1';
+    if (wantsAutoplay) {
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+    }
+
     return () => {
       audio.pause();
       audioRef.current = null;
@@ -61,8 +72,7 @@ export default function App() {
 
   const handleOpenEnvelope = () => {
     setGateOpen(true);
-    const isEmbedded = typeof window !== 'undefined' && window.self !== window.top;
-    if (!isEmbedded && audioRef.current) {
+    if (audioRef.current) {
       audioRef.current
         .play()
         .then(() => setIsPlaying(true))
