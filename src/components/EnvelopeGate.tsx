@@ -79,11 +79,11 @@ export function EnvelopeGate({
             </button>
           </div>
 
-          {/* 4 Corner Real Rose Sprays — generous size & inset so full bouquets shine inside rounded phone bezels */}
+          {/* 4 Corner Real Rose Sprays — proportioned cleanly inside rounded 390px phone bezel & desktop */}
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.98 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed top-0 left-0 z-40 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80"
+            className="pointer-events-none fixed top-1 left-1 sm:top-0 sm:left-0 z-40 h-36 w-36 sm:h-64 sm:w-64 md:h-80 md:w-80"
           >
             <img
               src="./assets/images/rose-corner-real.png"
@@ -96,7 +96,7 @@ export function EnvelopeGate({
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.98 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed top-0 right-0 z-40 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80"
+            className="pointer-events-none fixed top-1 right-1 sm:top-0 sm:right-0 z-40 h-36 w-36 sm:h-64 sm:w-64 md:h-80 md:w-80"
           >
             <img
               src="./assets/images/rose-corner-real.png"
@@ -110,7 +110,7 @@ export function EnvelopeGate({
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.96 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed bottom-0 left-0 z-40 h-44 w-44 sm:h-60 sm:w-60 md:h-72 md:w-72"
+            className="pointer-events-none fixed bottom-1 left-1 sm:bottom-0 sm:left-0 z-40 h-36 w-36 sm:h-60 sm:w-60 md:h-72 md:w-72"
           >
             <img
               src="./assets/images/rose-corner-real.png"
@@ -124,7 +124,7 @@ export function EnvelopeGate({
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.96 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed bottom-0 right-0 z-40 h-44 w-44 sm:h-60 sm:w-60 md:h-72 md:w-72"
+            className="pointer-events-none fixed bottom-1 right-1 sm:bottom-0 sm:right-0 z-40 h-36 w-36 sm:h-60 sm:w-60 md:h-72 md:w-72"
           >
             <img
               src="./assets/images/rose-corner-real.png"

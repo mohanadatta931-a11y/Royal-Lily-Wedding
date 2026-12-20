@@ -108,42 +108,42 @@ export default function App() {
       </button>
 
       <main className="relative z-10 w-full pb-20">
-        {/* HERO — Large Real Pink & White Rose Wreath (Transparent PNG, zero white box, spacious interior) */}
-        <section className="relative flex min-h-[96svh] w-full flex-col items-center justify-center overflow-hidden px-3 sm:px-8 py-12 text-center">
+        {/* HERO — Large Real Pink & White Rose Wreath (Exact 3:4 aspect so text sits cleanly inside wreath on 390px frame & desktop) */}
+        <section className="relative flex min-h-[96svh] w-full flex-col items-center justify-center overflow-hidden px-2 sm:px-8 py-14 text-center">
           <img
             src="./assets/images/rose-corner-real.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 h-40 w-40 sm:h-64 sm:w-64 lg:h-80 lg:w-80 object-contain object-left-top"
+            className="pointer-events-none absolute top-1 left-1 sm:top-0 sm:left-0 h-32 w-32 sm:h-64 sm:w-64 lg:h-80 lg:w-80 object-contain object-left-top"
           />
           <img
             src="./assets/images/rose-corner-real.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 right-0 h-40 w-40 sm:h-64 sm:w-64 lg:h-80 lg:w-80 object-contain object-left-top"
+            className="pointer-events-none absolute top-1 right-1 sm:top-0 sm:right-0 h-32 w-32 sm:h-64 sm:w-64 lg:h-80 lg:w-80 object-contain object-left-top"
             style={{ transform: 'scaleX(-1)' }}
           />
           <img
             src="./assets/images/rose-corner-real.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-0 h-36 w-36 sm:h-56 sm:w-56 lg:h-72 lg:w-72 object-contain object-left-top"
+            className="pointer-events-none absolute bottom-1 left-1 sm:bottom-0 sm:left-0 h-32 w-32 sm:h-56 sm:w-56 lg:h-72 lg:w-72 object-contain object-left-top"
             style={{ transform: 'scaleY(-1)' }}
           />
           <img
             src="./assets/images/rose-corner-real.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 right-0 h-36 w-36 sm:h-56 sm:w-56 lg:h-72 lg:w-72 object-contain object-left-top"
+            className="pointer-events-none absolute bottom-1 right-1 sm:bottom-0 sm:right-0 h-32 w-32 sm:h-56 sm:w-56 lg:h-72 lg:w-72 object-contain object-left-top"
             style={{ transform: 'scale(-1, -1)' }}
           />
 
-          {/* Generously Sized Wreath So NO Flower Touches Any Text */}
+          {/* Exact 3:4 aspect ratio locks wreath proportions around centered typography */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={gateOpen ? { opacity: 1, scale: 1 } : { opacity: 0.96, scale: 1 }}
             transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex w-full max-w-[460px] sm:max-w-[640px] lg:max-w-[740px] min-h-[580px] sm:min-h-[760px] lg:min-h-[840px] flex-col items-center justify-center px-16 py-24 sm:px-28 sm:py-32"
+            className="relative z-10 flex w-[94vw] max-w-[380px] sm:max-w-[560px] lg:max-w-[680px] aspect-[3/4] flex-col items-center justify-center px-14 py-16 sm:px-24 sm:py-24"
           >
             <img
               src="./assets/images/rose-arch-real.png"
@@ -152,14 +152,14 @@ export default function App() {
               className="pointer-events-none absolute inset-0 h-full w-full object-contain"
             />
 
-            <div className="relative z-10 flex max-w-[230px] sm:max-w-[300px] lg:max-w-[340px] flex-col items-center">
-              <p className="text-[9px] sm:text-[10.5px] font-medium tracking-[0.26em] text-[#8b5c6d] uppercase">
+            <div className="relative z-10 flex max-w-[180px] sm:max-w-[270px] lg:max-w-[320px] flex-col items-center">
+              <p className="text-[8px] sm:text-[10px] font-medium tracking-[0.22em] text-[#8b5c6d] uppercase">
                 {content.ourWeddingDay}
               </p>
 
-              <h1 className="font-script mt-3 text-[2.85rem] sm:text-[4rem] lg:text-[4.6rem] leading-[1.06] text-[#9c385e]">
+              <h1 className="font-script mt-2 text-[2.3rem] sm:text-[3.75rem] lg:text-[4.4rem] leading-[1.06] text-[#9c385e]">
                 <span className="block">{content.coupleFirst}</span>
-                <span className="font-serif my-0.5 block text-xl sm:text-3xl italic text-[#a85573]">
+                <span className="font-serif my-0.5 block text-lg sm:text-3xl italic text-[#a85573]">
                   {content.coupleConnector}
                 </span>
                 <span className="block">{content.coupleSecond}</span>
@@ -167,24 +167,24 @@ export default function App() {
 
               <p
                 dir="ltr"
-                className="font-serif mt-4 text-sm sm:text-xl tracking-[0.22em] text-[#4f2131]"
+                className="font-serif mt-2.5 sm:mt-4 text-xs sm:text-xl tracking-[0.2em] text-[#4f2131]"
               >
                 {content.dateFormatted}
               </p>
-              <p className="mt-1 text-[9px] sm:text-[10.5px] font-medium tracking-[0.22em] text-[#8b5c6d] uppercase">
+              <p className="mt-0.5 text-[8px] sm:text-[10px] font-medium tracking-[0.2em] text-[#8b5c6d] uppercase">
                 {content.venueShort}
               </p>
 
-              <div className="my-3 h-px w-12 bg-[#9c385e]/30" />
+              <div className="my-2 sm:my-3 h-px w-10 sm:w-12 bg-[#9c385e]/30" />
 
-              <p className="max-w-[205px] sm:max-w-[255px] text-[8.5px] sm:text-[10px] leading-[1.8] tracking-[0.12em] text-[#6e3449] uppercase">
+              <p className="max-w-[165px] sm:max-w-[245px] text-[7.5px] sm:text-[9.5px] leading-[1.65] tracking-[0.1em] text-[#6e3449] uppercase">
                 {content.heroRequest}
               </p>
 
               <button
                 type="button"
                 onClick={() => scrollToSection('rsvp')}
-                className="pill-btn-rose mt-4 rounded-full px-5 py-2 sm:px-7 sm:py-3 text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.16em] uppercase cursor-pointer"
+                className="pill-btn-rose mt-3 sm:mt-4 rounded-full px-4 py-2 sm:px-7 sm:py-3 text-[8.5px] sm:text-[10.5px] font-semibold tracking-[0.14em] uppercase cursor-pointer"
               >
                 {content.confirmCta}
               </button>
@@ -193,7 +193,7 @@ export default function App() {
                 type="button"
                 aria-label={isRtl ? 'التمرير للأسفل' : 'Scroll down'}
                 onClick={() => scrollToSection('countdown')}
-                className="animate-float-slow mt-3 text-[#9c385e]/70 transition hover:text-[#9c385e] cursor-pointer"
+                className="animate-float-slow mt-2 sm:mt-3 text-[#9c385e]/70 transition hover:text-[#9c385e] cursor-pointer"
               >
                 <ChevronDown className="h-4 w-4 sm:h-5 sm:w-5" />
               </button>
