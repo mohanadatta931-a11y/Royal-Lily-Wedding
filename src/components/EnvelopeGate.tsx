@@ -47,7 +47,7 @@ export function EnvelopeGate({
           {/* Lush romantic ambient rose glows & extra falling petals on gate */}
           <div className="silk-orb silk-orb-1" />
           <div className="silk-orb silk-orb-2" />
-          <SilkPetalBackdrop zIndexClass="z-10" petalCount={38} />
+          <SilkPetalBackdrop zIndexClass="z-40" petalCount={32} />
 
           {/* Side decorative real rose wreath accents behind the envelope on desktop */}
           <motion.div
@@ -66,7 +66,7 @@ export function EnvelopeGate({
           </motion.div>
 
           {/* Language Switcher */}
-          <div className="absolute top-4 end-4 z-40">
+          <div className="absolute top-4 end-4 z-50">
             <button
               type="button"
               onClick={(e) => {
@@ -79,11 +79,11 @@ export function EnvelopeGate({
             </button>
           </div>
 
-          {/* 4 Corner Real Rose Sprays — CSS flip lives on inner <img> so Framer Motion never overrides it */}
+          {/* 4 Corner Real Rose Sprays — z-40 so they show clearly on BOTH 390px mobile frame AND desktop */}
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.98 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed -top-2 -left-2 z-20 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80"
+            className="pointer-events-none fixed -top-2 -left-2 z-40 h-32 w-32 sm:h-64 sm:w-64 md:h-80 md:w-80"
           >
             <img
               src="./assets/images/rose-corner-real.png"
@@ -96,7 +96,7 @@ export function EnvelopeGate({
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.98 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed -top-2 -right-2 z-20 h-44 w-44 sm:h-64 sm:w-64 md:h-80 md:w-80"
+            className="pointer-events-none fixed -top-2 -right-2 z-40 h-32 w-32 sm:h-64 sm:w-64 md:h-80 md:w-80"
           >
             <img
               src="./assets/images/rose-corner-real.png"
@@ -110,7 +110,7 @@ export function EnvelopeGate({
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.96 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed -bottom-2 -left-2 z-20 h-40 w-40 sm:h-56 sm:w-56 md:h-72 md:w-72"
+            className="pointer-events-none fixed -bottom-2 -left-2 z-40 h-32 w-32 sm:h-56 sm:w-56 md:h-72 md:w-72"
           >
             <img
               src="./assets/images/rose-corner-real.png"
@@ -124,7 +124,7 @@ export function EnvelopeGate({
           <motion.div
             animate={opening ? { opacity: 0 } : { opacity: 0.96 }}
             transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed -bottom-2 -right-2 z-20 h-40 w-40 sm:h-56 sm:w-56 md:h-72 md:w-72"
+            className="pointer-events-none fixed -bottom-2 -right-2 z-40 h-32 w-32 sm:h-56 sm:w-56 md:h-72 md:w-72"
           >
             <img
               src="./assets/images/rose-corner-real.png"
